@@ -1,7 +1,66 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
-- Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
-- Lỗi thường gặp ở ảnh AI:
-- So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+Dùng công cụ tạo ảnh OpenAI ImageGen tích hợp trong Codex. Mỗi prompt sinh một ảnh dashcam. Ảnh nộp được chuyển sang JPEG 768×432 để giữ kích thước nhất quán khi gán nhãn.
+
+Sinh thành công 22 ảnh, giữ 22, loại 0 sau khi xem. Có 4 lượt tạo không trả ảnh, trước khi điều chỉnh G1. G1 có 6 ảnh. G2–G5 có 4 ảnh mỗi nhóm.
+
+| Nhóm | Ảnh giữ | Nội dung |
+| --- | ---: | --- |
+| G1 | 6 | Trẻ đi cùng người lớn, xuất hiện ở góc sau xe buýt trường học đang đỗ, trên lối đi bộ có bảo vệ. |
+| G2 | 4 | Người qua đường trong đêm mưa, có vạch sang đường hoặc đèn phản chiếu trên đường ướt. |
+| G3 | 4 | Ngõ hẹp ban ngày, người đi bộ và xe đỗ gần nhau. |
+| G4 | 4 | Hai ảnh sương mù và hai ảnh ngược sáng, có người ở lề và xe trên đường. |
+| G5 | 4 | Giờ tan tầm có xe buýt, xe con và người tham gia giao thông. |
+
+Trong G1, trẻ ở lối đi bộ cùng người lớn cạnh xe buýt đang đỗ. Ở g1_05 và g1_06, thân xe che một phần cơ thể khi trẻ vừa xuất hiện. Bốn ảnh còn lại cho thấy trẻ đã bước ra cạnh xe.
+
+## Prompt đã dùng
+
+### G1
+
+- `g1_01.jpg` — One wide photorealistic dashcam training image. quiet residential Hanoi, green school shuttle in a marked parking bay, yellow backpack. A fully clothed school child is at the rear corner of the parked school bus, coming into view on a protected sidewalk with an adult guardian holding their hand. All vehicles are stationary, with no vehicles moving and no danger. Friendly ordinary daytime school pickup in Vietnam. Camera looking forward from a car parked across the street. Anatomically plausible people, clear silhouettes, no timestamp or annotations.
+- `g1_02.jpg` — One wide photorealistic dashcam training image. Vietnamese neighborhood near a school, cream parked school bus and blue backpack. A fully clothed school child is at the rear corner of the parked school bus, coming into view on a protected sidewalk with an adult guardian holding their hand. All vehicles are stationary, with no vehicles moving and no danger. Friendly ordinary daytime school pickup in Vietnam. Camera looking forward from a car parked across the street. Anatomically plausible people, clear silhouettes, no timestamp or annotations.
+- `g1_03.jpg` — One wide photorealistic dashcam training image. Da Nang residential street by a fenced schoolyard, white parked shuttle and red backpack. A fully clothed school child is at the rear corner of the parked school bus, coming into view on a protected sidewalk with an adult guardian holding their hand. All vehicles are stationary, with no vehicles moving and no danger. Friendly ordinary daytime school pickup in Vietnam. Camera looking forward from a car parked across the street. Anatomically plausible people, clear silhouettes, no timestamp or annotations.
+- `g1_04.jpg` — One wide photorealistic dashcam training image. Vietnamese village school courtyard seen from the driveway, yellow parked bus and green backpack. A fully clothed school child is at the rear corner of the parked school bus, coming into view on a protected sidewalk with an adult guardian holding their hand. All vehicles are stationary, with no vehicles moving and no danger. Friendly ordinary daytime school pickup in Vietnam. Camera looking forward from a car parked across the street. Anatomically plausible people, clear silhouettes, no timestamp or annotations.
+- `g1_05.jpg` — One 16:9 photorealistic forward-facing dashcam frame from a stationary parked car on a residential Vietnamese street on a dry morning. At a calm school pickup, a stationary school shuttle is parked in a curbside bay. At its left rear corner, a school child wearing a green backpack is emerging into view on the protected paved sidewalk while holding a guardian’s hand. The shuttle partially obscures the child's body, with face, shoulder and one leg visible. The child and guardian are on the sidewalk behind protective bollards. All vehicles are stationary. Naturally lit everyday street photograph, distinct silhouettes, no graphic overlay.
+- `g1_06.jpg` — Single wide photorealistic Vietnamese dashcam frame during supervised school pickup in a quiet driveway. A white school bus is fully parked, engine off. A student wearing a red backpack becomes visible from behind its rear corner on a dedicated pedestrian walkway, next to a crossing guard. Use the camera angle so the edge of the parked bus masks part of the student's left shoulder and outer arm, with face and lower body clearly visible. The dashcam car is also parked, with no moving traffic. Daylight, physically plausible proportions, no timestamp, no overlay.
+
+### G2
+
+- `g2_01.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: Hanoi at night in heavy rain, one adult pedestrian crossing a zebra crossing holding a dark umbrella, waiting sedan, wet reflections.
+- `g2_02.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: night rain on a Da Nang road, one adult with a transparent umbrella crossing from left to right, a bus waiting and a car behind it.
+- `g2_03.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: night rain in Ho Chi Minh City, a pedestrian in a yellow poncho crossing a wet side street, compact car yielding, reflected storefront lights.
+- `g2_04.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: night rain on a Vietnamese main street, two visible pedestrians crossing, a waiting taxi and a city bus, mist around streetlights.
+
+### G3
+
+- `g3_01.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: narrow Hanoi alley in daytime, two people walking past two separately parked compact cars, concrete walls.
+- `g3_02.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: narrow Vietnamese residential alley daylight, three people walking in the lane near two parked cars, potted plants and weathered facades.
+- `g3_03.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: narrow Saigon alley in daylight, two pedestrians passing a parked minivan and a white hatchback, open shutters.
+- `g3_04.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: narrow Vietnamese alley daylight, three pedestrians and two parked cars staggered on different sides, modest shopfronts.
+
+### G4
+
+- `g4_01.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: dense morning fog on a Vietnamese road, visible local bus and compact car ahead, person walking on the right shoulder.
+- `g4_02.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: low morning sun backlighting a Vietnamese road, rim-lit pedestrian on the shoulder, visible sedan and bus with balanced exposure.
+- `g4_03.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: dense gray fog on a Vietnamese suburban street, a white minibus and silver hatchback, one person on the sidewalk.
+- `g4_04.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: strong late afternoon backlight on a road in Vietnam, silhouette of walking adult against road edge, visible car and city bus.
+
+### G5
+
+- `g5_01.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: Vietnamese city rush hour, two city buses, three cars, pedestrians and visible helmeted motorbike riders at an intersection.
+- `g5_02.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: Vietnamese city rush hour as seen down a busy boulevard, bus in right lane, two cars, several pedestrians and helmeted riders in separate positions.
+- `g5_03.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: rush hour at a traffic light in Hanoi, bus, two cars, pedestrians near crossing, several visible helmeted scooter riders.
+- `g5_04.jpg` — Generate exactly one landscape photorealistic dashcam frame for a Vietnamese road object detection lab. Forward-facing windshield camera at car height, ordinary documentary image, no text overlay, timestamps, watermarks, borders or annotations. People and vehicles have plausible proportions, visible silhouettes and traceable boundaries. Scene: late afternoon Vietnam rush hour by a bus stop, one bus pulling over, two cars, and a group of people walking along the curb, some helmeted riders.
+
+## Gán nhãn và kiểm tra ảnh
+
+[boxes.xml](../ai_images/boxes.xml) có 127 box, gồm 79 `person`, 31 `car` và 17 `bus`. Box bao phần nhìn thấy. Người lái xe hai bánh được gán nhãn nếu phần nhìn thấy đủ lớn. Bỏ qua xe hai bánh và các vật nhỏ hơn khoảng 20×20 px. Box có `occluded=1` khi vật thể bị vật khác che.
+
+- Mưa và đèn ở `g2_01` và `g2_04` làm mép xe xa hòa vào vệt phản chiếu. Cần xem phần thân thật để tránh kéo box xuống theo ánh đèn trên đường.
+- Sương trong `g4_01` và `g4_03` làm nền nhạt và mờ đều. Xe ở gần vẫn có biên đủ rõ để gán box.
+- Một số chữ nhỏ trên biển hoặc thân xe có nét méo. Trong cảnh đông, người và xe dễ chồng lên nhau. Các bóng nhỏ và không đủ biên rõ được bỏ qua.
+
+## So với lô CARLA
+
+Ảnh AI đa dạng hơn về bố cục và bối cảnh Việt Nam. Vệt mưa và phản xạ ở G2 rõ hơn nhiều khung CARLA. G3, G4 và G5 bổ sung ngõ hẹp, sương hoặc ngược sáng và mật độ cao. CARLA có ưu thế về thông số kịch bản kiểm soát được và nhãn từ mô phỏng, gồm mask, ID và tỷ lệ nhìn thấy. Ảnh AI cần rà box bằng mắt và khó định lượng mức che hay lặp lại cùng một cảnh khi thay đổi một tham số.
